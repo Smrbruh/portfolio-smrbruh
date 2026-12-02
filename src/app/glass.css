@@ -1,0 +1,248 @@
+/* Each refractor is a sibling of the labels and the other glass volumes. */
+.eg-defs { position: absolute; pointer-events: none; }
+.eg-dock {
+  --eg-menu-width: min(392px, 100%);
+  position: fixed;
+  z-index: 24;
+  inset-inline: 0;
+  bottom: max(28px, calc(env(safe-area-inset-bottom) + 12px));
+  margin-inline: auto;
+  width: min(var(--eg-width), calc(100% - 24px));
+  height: var(--eg-height);
+  color: #f6f6f6;
+  font: 400 .91rem/1.16 "IBM Plex Mono", monospace;
+  -webkit-tap-highlight-color: transparent;
+}
+.eg-glass {
+  position: absolute;
+  pointer-events: none;
+  border: 1px solid #ffffff30;
+  border-radius: inherit;
+  inset: 0;
+  background: linear-gradient(164deg, #ffffff0e, #ffffff05 42%, #03030326 76%, #ffffff09);
+  -webkit-backdrop-filter: blur(var(--eg-blur, 1px));
+  backdrop-filter: blur(var(--eg-blur, 1px));
+  box-shadow: inset 0 1px 0 #ffffff29, inset 0 -1px 0 #ffffff21;
+}
+.eg-glass[data-optical="true"] { -webkit-backdrop-filter: var(--eg-filter); backdrop-filter: var(--eg-filter); }
+.eg-outer { z-index: 0; border-radius: 999px; box-shadow: 0 10px 30px #000a, inset 0 1px 0 #ffffff38, inset 0 -1px 0 #ffffff28; }
+.eg-outer::after, .eg-menu-glass::after {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  pointer-events: none;
+  border-radius: inherit;
+  background: linear-gradient(173deg, #ffffff17, transparent 32%, #00000017 86%, #ffffff14);
+}
+.eg-lens-body {
+  position: absolute;
+  z-index: 3;
+  pointer-events: none;
+  left: 0;
+  top: 50%;
+  width: 108px;
+  height: calc(100% - 17px);
+  border-radius: 999px;
+  transform: translateY(-50%);
+  visibility: hidden;
+}
+.eg-dock[data-ready="true"] .eg-lens-body { visibility: visible; }
+.eg-dock[data-moving="true"] .eg-lens-body { will-change: transform; }
+.eg-lens {
+  border-color: #ffffff52;
+  background: linear-gradient(157deg, #ffffff20, #ffffff0f 48%, #00000025 80%, #ffffff21);
+  box-shadow: inset 0 1px 0 #ffffff6b, inset 0 -1px 0 #ffffff45, 0 1px 5px #0007;
+}
+.eg-lens-reflection {
+  position: absolute;
+  inset: 2px;
+  border-radius: inherit;
+  background:
+    radial-gradient(ellipse at var(--eg-shine-x, 50%) -33%, #ffffff91, #ffffff1f 45%, transparent 72%),
+    radial-gradient(ellipse at 59% 129%, #ffffff65, transparent 67%);
+  opacity: calc(.48 + var(--eg-press, 0) * .31);
+}
+.eg-trail, .eg-neck { width: 100%; position: absolute; pointer-events: none; overflow: visible; }
+.eg-trail { height: 100%; inset: 0; z-index: 2; }
+.eg-neck { height: 50px; bottom: calc(100% - 13px); left: 0; z-index: 1; }
+.eg-trail path, .eg-neck path { fill: #ffffff23; stroke: #ffffff52; stroke-width: 1; }
+.eg-neck path { fill: #ffffff24; stroke: #ffffff55; stroke-linejoin: round; }
+.eg-nav {
+  height: 100%;
+  position: relative;
+  z-index: 4;
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  gap: 2px;
+  padding: 7px 10px;
+  touch-action: pan-y;
+}
+.eg-nav :is(a, button) {
+  appearance: none;
+  color: #f1f1f1;
+  background: transparent;
+  border: 0;
+  border-radius: 999px;
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .35rem;
+  padding-inline: .65rem;
+  font: inherit;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  user-select: none;
+  text-shadow: 0 1px 4px #000b;
+}
+.eg-nav :is(a,button):hover { color: #fff; background: #ffffff0a; }
+.eg-dock:not([data-ready]) .eg-nav [aria-current] { background: #ffffff18; }
+.eg-nav [data-preview="true"] { box-shadow: inset 0 -1px 0 #ffffff80; }
+.eg-dock :is(a,button):focus-visible { outline: 2px solid #eee; outline-offset: 1px; }
+.eg-index-sign { display: inline-block; min-width: .7em; color: #dfdfdf; }
+.eg-home-icon { display: none; }
+.eg-dock[data-dragging="true"] .eg-nav, .eg-dock[data-dragging="true"] .eg-nav :is(a,button) { cursor: grabbing; }
+.eg-menu {
+  position: absolute;
+  z-index: 5;
+  width: var(--eg-menu-width);
+  right: 0;
+  bottom: calc(100% + 13px);
+  visibility: hidden;
+}
+.eg-menu[aria-hidden="true"] { pointer-events: none; }
+.eg-menu-material { position: absolute; inset: 0; border-radius: 27px; transform-origin: 81% 100%; pointer-events: none; }
+.eg-menu-glass {
+  opacity: var(--eg-menu-opacity, 0);
+  background: linear-gradient(147deg, #1b1b1bad, #151515b9 74%, #33333392);
+  border-color: #ffffff46;
+  box-shadow: 0 12px 40px #0008, inset 0 1px 0 #ffffff53, inset 0 -1px 0 #ffffff24;
+}
+.eg-menu-content {
+  position: relative;
+  padding: 15px 19px 13px;
+  max-height: min(440px, calc(100dvh - 142px));
+  overflow: auto;
+  overscroll-behavior: contain;
+  opacity: 0;
+}
+.eg-directory { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 14px; }
+.eg-directory :is(a,button), .eg-languages a {
+  color: #ededed;
+  display: flex;
+  align-items: center;
+  min-height: 39px;
+  padding: 6px 8px;
+  background: transparent;
+  border: 0;
+  border-radius: 8px;
+  font: inherit;
+  text-decoration: none;
+}
+.eg-directory :is(a,button):hover, .eg-languages a:hover { background: #ffffff17; }
+.eg-directory [aria-current], .eg-languages [aria-current] { background: #ffffff22; color: #fff; }
+.eg-languages { display: flex; align-items: center; justify-content: space-between; gap: 8px; border-top: 1px solid #ffffff2e; margin-top: 7px; padding-top: 7px; color: #ddd; font-size: .85rem; }
+.eg-languages > div { display: flex; gap: 2px; }
+.eg-languages a { min-height: 35px; padding-inline: 9px; }
+@media (max-width: 710px) {
+  .eg-dock { height: min(var(--eg-height), 62px); bottom: max(18px, calc(env(safe-area-inset-bottom) + 9px)); font-size: .79rem; }
+  .eg-nav { padding: 6px 6px; gap: 1px; }
+  .eg-nav :is(a,button) { padding-inline: .44rem; }
+  .eg-nav [data-eg-item="home"] { min-width: 41px; }
+  .eg-home-label { display: none; }
+  .eg-home-icon { display: block; flex: none; }
+  .eg-menu { right: 50%; transform: translateX(50%); }
+}
+@media (max-width: 360px) {
+  .eg-dock { width: calc(100% - 16px); font-size: .73rem; }
+  .eg-nav :is(a,button) { padding-inline: .3rem; }
+  .eg-index-sign { min-width: unset; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .eg-glass { -webkit-backdrop-filter: none; backdrop-filter: none; background: #202020; }
+  .eg-lens { background: #3a3a3a; }
+}
+@media print { .eg-dock { display: none; } }
+
+.eg-lab {
+  position: relative;
+  display: block;
+  min-height: 100svh;
+  isolation: isolate;
+  padding: clamp(20px, 5vw, 75px);
+  background: #151515;
+  color: #e9e9e9;
+  font: 400 15px/1.6 "IBM Plex Mono", monospace;
+}
+.eg-lab h1, .eg-lab p { margin: 0; }
+.eg-lab h1 { font-size: clamp(33px, 6vw, 70px); line-height: 1.05; letter-spacing: -.075em; font-weight: 500; }
+.eg-lab p { color: #b8b8b8; max-width: 40ch; }
+.eg-lab-header { position: relative; display: grid; gap: 13px; max-width: 540px; }
+.eg-lab-header a { color: #dfdfdf; width: fit-content; text-decoration: none; font-size: 12px; letter-spacing: .1em; }
+.eg-lab-header a:hover { text-decoration: underline; }
+.eg-lab-fabric {
+  position: absolute;
+  pointer-events: none;
+  inset: auto 0 0;
+  height: 37%;
+  overflow: hidden;
+  mask-image: linear-gradient(transparent 0%, #0004 34%, #000 89%);
+  opacity: .51;
+}
+.eg-lab-fabric::before {
+  content: "";
+  position: absolute;
+  inset: -16px 0 0 -112px;
+  background-image: radial-gradient(circle, #e8e8e85c 0 1px, transparent 1.65px);
+  background-size: 8px 8px;
+  will-change: transform;
+  animation: eg-halftone-drift 6s linear infinite;
+}
+@keyframes eg-halftone-drift { to { transform: translate3d(112px,16px,0); } }
+.eg-lab-panel {
+  position: absolute;
+  top: clamp(20px, 5vw, 75px);
+  right: clamp(20px, 5vw, 75px);
+  width: min(355px, calc(100% - 40px));
+  z-index: 7;
+  background: #1b1b1bef;
+  border: 1px solid #ffffff2b;
+  border-radius: 12px;
+  max-height: calc(100svh - 145px);
+  overflow: auto;
+  padding: 11px 14px 13px;
+}
+.eg-lab-panel summary { cursor: pointer; font-size: 13px; }
+.eg-lab-panel fieldset { border: 0; margin: 9px 0 1px; padding: 0; }
+.eg-lab-panel legend { padding: 0; color: #c4c4c4; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; }
+.eg-lab-controls { display: grid; grid-template-columns: 1fr 1fr; gap: 5px 13px; }
+.eg-lab-controls label { display: grid; grid-template-columns: 1fr auto; gap: 0 4px; font-size: 12px; }
+.eg-lab-controls input { grid-column: 1 / -1; width: 100%; margin: 0; accent-color: #d7d7d7; height: 17px; }
+.eg-lab-panel output { color: #bdbdbd; font-variant-numeric: tabular-nums; }
+.eg-lab-actions { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 12px; }
+.eg-lab-actions button, .eg-lab-exit {
+  background: #202020;
+  border: 1px solid #ffffff3c;
+  border-radius: 6px;
+  min-height: 32px;
+  padding: 5px 9px;
+  color: #ececec;
+  font: 400 12px/1.2 "IBM Plex Mono", monospace;
+  cursor: pointer;
+}
+.eg-lab-actions button:hover, .eg-lab-exit:hover { background: #303030; }
+.eg-lab-exit { position: absolute; z-index: 8; top: 19px; right: 20px; }
+.eg-lab .eg-directory button { text-align: left; cursor: pointer; }
+.eg-lab [data-eg-marker] { color: #ddd; }
+@media (max-width: 740px) {
+  .eg-lab-header { padding-right: 10px; }
+  .eg-lab-panel { position: relative; inset: auto; margin: 16px 0 0 auto; max-height: 53svh; }
+  .eg-lab-panel:not([open]) { max-width: 158px; }
+}
+@media (prefers-reduced-motion: reduce) { .eg-lab-fabric::before { animation: none; will-change: auto; } }
+
+.eg-lab :is(header, details)[hidden] { display: none; }

@@ -2,6 +2,12 @@ export const repositoryMedia: Record<
   string,
   { src: string; alt: string; caption: string; source: string }
 > = {
+  "qorgau-ai": {
+    src: "/assets/screenshots/qorgau-review.webp",
+    alt: "QORGAU AI evidence review",
+    caption: "Competition candidate review workflow",
+    source: "https://github.com/Smrbruh/qorgau-ai/blob/main/docs/assets/showcase/event-review.webp",
+  },
   inkmath: {
     src: "/assets/screenshots/inkmath-workspace.png",
     alt: "InkMath application workspace showing a probability and statistics notebook",
