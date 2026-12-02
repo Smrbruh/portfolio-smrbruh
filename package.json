@@ -1,10 +1,10 @@
 {
-  "name": "smrbruh-mission-archive",
-  "version": "1.0.0",
+  "name": "smrbruh-portfolio",
+  "version": "2.0.0",
   "private": true,
   "scripts": {
     "dev": "next dev --hostname 0.0.0.0",
-    "build": "node scripts/media-manifest.mjs && next build",
+    "build": "next build",
     "start": "serve out -l 3000",
     "lint": "eslint .",
     "typecheck": "next typegen && tsc --noEmit",
@@ -12,8 +12,6 @@
   },
   "dependencies": {
     "@fontsource-variable/geist": "^5.3.0",
-    "glassy-liquid": "^0.1.0",
-    "gsap": "^3.13.0",
     "next": "^16.0.0",
     "react": "^19.2.0",
     "react-dom": "^19.2.0"
