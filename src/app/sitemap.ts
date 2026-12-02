@@ -1,13 +1,11 @@
 import type { MetadataRoute } from "next";
+import { href } from "@/lib/portfolio/locale";
+import { origin, routes } from "@/lib/portfolio/routes";
+
 export const dynamic = "force-static";
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [
-    {
-      url:
-        process.env.NEXT_PUBLIC_SITE_URL ||
-        "https://smrbruh-beyond-interface.branchinggerbil8.chatgpt.site",
-      changeFrequency: "monthly",
-      priority: 1,
-    },
-  ];
+  return routes.map(({ path, url }) => ({
+    url: origin + url,
+    alternates: { languages: { en: origin + href("en", path), ru: origin + href("ru", path), kk: origin + href("kk", path) } },
+  }));
 }

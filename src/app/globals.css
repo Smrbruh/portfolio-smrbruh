@@ -1,20 +1,8 @@
-﻿@import "@fontsource-variable/geist";
+@import "@fontsource-variable/geist";
+@import "@fontsource/ibm-plex-mono/400.css";
+@import "@fontsource/ibm-plex-mono/500.css";
+@import "@fontsource/ibm-plex-mono/600.css";
 
-:root {
-  color-scheme: light dark;
-  font-family: "Geist Variable", Arial, sans-serif;
-}
-
-* {
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-}
-
-main {
-  max-width: 1080px;
-  margin: 0 auto;
-  padding: 64px 24px;
-}
+:root { color-scheme: dark; font-family: "Geist Variable", Arial, sans-serif; background: #151515; }
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; }

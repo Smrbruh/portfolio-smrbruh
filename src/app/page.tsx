@@ -1,9 +1,9 @@
-﻿export default function Page() {
-  return (
-    <main>
-      <h1>Bakdaulet Sotsial</h1>
-      <p>Cybersecurity, AI and Software Engineering.</p>
-      <p>Portfolio 2.0 — Development branch.</p>
-    </main>
-  );
+import { Home } from "@/components/portfolio/Home";
+import { Shell } from "@/components/portfolio/Shell";
+import { portfolioMetadata } from "@/lib/portfolio/routes";
+
+export const metadata = portfolioMetadata("en", "/");
+
+export default function Page() {
+  return <Shell locale="en"><Home locale="en" /></Shell>;
 }

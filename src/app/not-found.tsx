@@ -1,13 +1,12 @@
 import Link from "next/link";
+
 export default function NotFound() {
-  return (
-    <main className="not-found">
-      <span className="eyebrow">SIGNAL NOT FOUND / 404</span>
-      <h1>Outside the flight path.</h1>
-      <p>This page is not part of the mission archive.</p>
-      <Link className="outline-link" href="/">
-        RETURN TO ORBIT
-      </Link>
+  return <div className="site-shell">
+    <main className="site-width missing-page">
+      <p className="eyebrow">SMRBRUH / 404</p>
+      <h1>That page wandered off.</h1>
+      <p>There’s still work, research and a whale here.</p>
+      <Link href="/" prefetch={false}>Back home</Link>
     </main>
-  );
+  </div>;
 }
